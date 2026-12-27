@@ -1,0 +1,11 @@
+import './native-env.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {furnitureSizeTransform} from '../dist/furniture-size.js';
+import {buildFurniture,unscaledDimensions,applyTransform} from '../dist/models.js';
+import {Box3,Vector3} from '../dist/vendor/three.module.js';
+const folder='output/mychair-group/site',state=JSON.parse(fs.readFileSync(folder+'/project.json')),target=state.physicalDimensions;
+const measure=root=>new Box3().setFromObject(root).getSize(new Vector3());
+test('the actual uploaded chair retains measured 1:1 size independently of marker size',async()=>{const root=await buildFurniture(state,new Blob([fs.readFileSync(folder+'/models/chair.glb')])),base=unscaledDimensions(root);for(const mm of [100,170,200]){applyTransform(root,{...state.transform,...furnitureSizeTransform(base,target,'real',mm)});const result=measure(root);for(const axis of ['x','y','z'])assert.ok(Math.abs(result[axis]-target[axis])<1e-6)}});
+test('fit to marker reduces actual chair geometry and switching to real size reverses it',async()=>{const root=await buildFurniture(state,new Blob([fs.readFileSync(folder+'/models/chair.glb')])),base=unscaledDimensions(root);applyTransform(root,{...state.transform,...furnitureSizeTransform(base,target,'marker',170)});let result=measure(root);assert.ok(Math.abs(result.x-.17)<1e-6);assert.ok(result.y<.2);assert.ok(Math.abs(result.y/result.x-target.y/target.x)<1e-6);applyTransform(root,{...state.transform,...furnitureSizeTransform(base,target,'real',170)});result=measure(root);assert.ok(Math.abs(result.x-.665)<1e-6);assert.ok(Math.abs(result.y-.651)<1e-6)});
+test('the native AR GLB itself contains the measured meter dimensions',async()=>{const root=await buildFurniture(state,new Blob([fs.readFileSync(folder+'/models/chair-ar.glb')]));const result=measure(root);for(const axis of ['x','y','z'])assert.ok(Math.abs(result[axis]-target[axis])<1e-6)});
+test('real scale does not depend on a marker and unknown display modes fail explicitly',()=>{assert.equal(furnitureSizeTransform({x:1,y:1,z:1},target,'real',NaN).scale,1);assert.throws(()=>furnitureSizeTransform({x:1,y:1,z:1},target,'marker',0));assert.throws(()=>furnitureSizeTransform({x:1,y:1,z:1},target,'unknown',170))});

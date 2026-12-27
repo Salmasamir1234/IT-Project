@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "layoutRevision": 4,
+  "modelScaleRevision": 1,
+  "part": 2,
+  "title": "Export integration example",
+  "group": "01",
+  "year": "2027",
+  "students": [],
+  "description": "A study in comfort, materiality, and spatial balance.",
+  "concept": "A reading chair for a contemporary living space.",
+  "category": "Lounge chair",
+  "material": {
+    "name": "Warm linen",
+    "color": "#c8bca4",
+    "roughness": 0.85,
+    "metalness": 0
+  },
+  "materialOverrides": {
+    "mesh-0": {
+      "color": "#8e9a81",
+      "roughness": 0.65,
+      "metalness": 0
+    }
+  },
+  "selectedNode": null,
+  "theme": {
+    "navy": "#173a35",
+    "accent": "#51a88b",
+    "background": "#f1f5ef",
+    "text": "#172434"
+  },
+  "transform": {
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "cube": {
+    "color": "#ff0000",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "roughness": 0.5,
+    "metalness": 0,
+    "opacity": 1
+  },
+  "grid": true,
+  "wireframe": false,
+  "marker": {
+    "seed": "PHANTOM-01",
+    "method": "binary",
+    "size": 6,
+    "printMM": 170,
+    "cells": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "modelName": "Phantom lounge chair",
+  "modelSource": "uploaded",
+  "calibration": {
+    "actual": 60,
+    "observed": 48,
+    "current": 1,
+    "history": []
+  },
+  "locations": [
+    {
+      "name": "Location A",
+      "clearance": "",
+      "wall": "",
+      "notes": "",
+      "door": false
+    },
+    {
+      "name": "Location B",
+      "clearance": "",
+      "wall": "",
+      "notes": "",
+      "door": false
+    }
+  ],
+  "decision": "",
+  "preferred": "A",
+  "animation": {
+    "axis": "y",
+    "angle": 90,
+    "duration": 1
+  },
+  "lang": "en",
+  "delivery": "student",
+  "exportId": "e9fc8a3c-c8de-4e57-8989-3bb2f38e1d72"
+}

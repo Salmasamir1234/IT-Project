@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "layoutRevision": 4,
+  "modelScaleRevision": 1,
+  "part": 1,
+  "title": "Quiet Form",
+  "group": "07",
+  "year": "2027",
+  "students": [
+    "Sara Ahmed",
+    "Omar Hassan",
+    "Lina Mostafa"
+  ],
+  "studentDetails": [
+    {
+      "code": "DEMO-27001"
+    },
+    {
+      "code": "DEMO-27002"
+    },
+    {
+      "code": "DEMO-27003"
+    }
+  ],
+  "description": "A contemporary reading corner, explored through material, proportion, and augmented reality.",
+  "concept": "A warm oak frame and sage upholstery create a calm place to read. The project compares two illustrative room placements.",
+  "category": "Lounge chair",
+  "material": {
+    "name": "Warm linen",
+    "color": "#c8bca4",
+    "roughness": 0.85,
+    "metalness": 0
+  },
+  "materialOverrides": {
+    "mesh-0": {
+      "color": "#8e9a81",
+      "roughness": 0.78,
+      "metalness": 0,
+      "name": "Sage textile"
+    }
+  },
+  "selectedNode": null,
+  "theme": {
+    "navy": "#101c2c",
+    "accent": "#00b8d9",
+    "background": "#f5f6f7",
+    "text": "#172434"
+  },
+  "transform": {
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "cube": {
+    "color": "#ff0000",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "roughness": 0.5,
+    "metalness": 0,
+    "opacity": 1
+  },
+  "grid": true,
+  "wireframe": false,
+  "marker": {
+    "seed": "PHANTOM-01",
+    "method": "binary",
+    "size": 6,
+    "printMM": 170,
+    "cells": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "modelName": "Phantom lounge chair",
+  "modelSource": "uploaded",
+  "calibration": {
+    "actual": 60,
+    "observed": 48,
+    "current": 1,
+    "history": []
+  },
+  "locations": [
+    {
+      "name": "Window corner · demo",
+      "clearance": 90,
+      "wall": 35,
+      "notes": "Illustrative test values, not physical measurements.",
+      "door": true
+    },
+    {
+      "name": "Doorway corner · demo",
+      "clearance": 45,
+      "wall": 20,
+      "notes": "Illustrative test values, not physical measurements.",
+      "door": false
+    }
+  ],
+  "decision": "Demonstration data: location A creates a reading corner while leaving the doorway clear.",
+  "preferred": "A",
+  "animation": {
+    "axis": "y",
+    "angle": 90,
+    "duration": 1
+  },
+  "lang": "en",
+  "delivery": "student",
+  "arModes": {
+    "furniture": "markerless",
+    "furnitureAlternative": "pattern-marker",
+    "cube": "pattern-marker"
+  },
+  "exportId": "d820b322-bb23-4ca8-930f-c715e1e0b9e6"
+}

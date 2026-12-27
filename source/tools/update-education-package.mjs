@@ -1,0 +1,1 @@
+import fs from 'node:fs';const p='package.json',j=JSON.parse(fs.readFileSync(p,'utf8'));j.scripts.test+=' tests/education.test.mjs';j.scripts.check='node --check dist/studio-app.js && node --check dist/studio-ui.js && node --check dist/models.js && node --check dist/exporter.js && node --check dist/import-assets.js';fs.writeFileSync(p,JSON.stringify(j,null,2));

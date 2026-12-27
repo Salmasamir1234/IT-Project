@@ -1,0 +1,132 @@
+[
+  {
+    "file": "ar-driver.js",
+    "status": 200,
+    "bytes": 6051
+  },
+  {
+    "file": "ar.html",
+    "status": 200,
+    "bytes": 884
+  },
+  {
+    "file": "index.html",
+    "status": 200,
+    "bytes": 415
+  },
+  {
+    "file": "journey.css",
+    "status": 200,
+    "bytes": 7237
+  },
+  {
+    "file": "markers/hiro-a4.pdf",
+    "status": 200,
+    "bytes": 343959
+  },
+  {
+    "file": "markers/kanji-a4.pdf",
+    "status": 200,
+    "bytes": 292533
+  },
+  {
+    "file": "markers/marker-a4.pdf",
+    "status": 200,
+    "bytes": 808056
+  },
+  {
+    "file": "markers/marker01.patt",
+    "status": 200,
+    "bytes": 12292
+  },
+  {
+    "file": "markers/marker01.png",
+    "status": 200,
+    "bytes": 2373
+  },
+  {
+    "file": "models/chair.glb",
+    "status": 200,
+    "bytes": 54764
+  },
+  {
+    "file": "project-data.js",
+    "status": 200,
+    "bytes": 113224
+  },
+  {
+    "file": "project.json",
+    "status": 200,
+    "bytes": 2594
+  },
+  {
+    "file": "README.md",
+    "status": 200,
+    "bytes": 965
+  },
+  {
+    "file": "report.pdf",
+    "status": 200,
+    "bytes": 6308
+  },
+  {
+    "file": "student-runtime.js",
+    "status": 200,
+    "bytes": 643861
+  },
+  {
+    "file": "student.css",
+    "status": 200,
+    "bytes": 10899
+  },
+  {
+    "file": "vendor/aframe-ar.js",
+    "status": 200,
+    "bytes": 1679591
+  },
+  {
+    "file": "vendor/AFRAME-LICENSE.txt",
+    "status": 200,
+    "bytes": 1081
+  },
+  {
+    "file": "vendor/aframe.min.js",
+    "status": 200,
+    "bytes": 1405369
+  },
+  {
+    "file": "vendor/ARJS-LICENSE.txt",
+    "status": 200,
+    "bytes": 1062
+  },
+  {
+    "file": "vendor/camera_para.dat",
+    "status": 200,
+    "bytes": 176
+  },
+  {
+    "file": "vendor/guide-marker-0.png",
+    "status": 200,
+    "bytes": 3700
+  },
+  {
+    "file": "vendor/guide-marker-1.png",
+    "status": 200,
+    "bytes": 6101
+  },
+  {
+    "file": "vendor/hiro.patt",
+    "status": 200,
+    "bytes": 12484
+  },
+  {
+    "file": "vendor/kanji.patt",
+    "status": 200,
+    "bytes": 12291
+  },
+  {
+    "file": "vendor/THREE-LICENSE.txt",
+    "status": 200,
+    "bytes": 1081
+  }
+]

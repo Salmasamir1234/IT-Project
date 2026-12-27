@@ -1,0 +1,1 @@
+import fs from 'node:fs';const p='dist/people.js';let s=fs.readFileSync(p,'utf8').replace('({name,...state.studentDetails?.[index]})','({...state.studentDetails?.[index],name})');fs.writeFileSync(p,s);

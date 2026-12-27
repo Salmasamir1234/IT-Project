@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "layoutRevision": 4,
+  "modelScaleRevision": 1,
+  "part": 1,
+  "title": "Information Technology",
+  "group": "01",
+  "year": "2027",
+  "students": [
+    "Ayman Hany",
+    "Salma Samir",
+    "Roaa Mohamed",
+    "Nour Hany",
+    "Dalia Ahmed",
+    "Tasneem Ayman",
+    "Sara Khaled"
+  ],
+  "studentDetails": [
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    }
+  ],
+  "description": "An Information Technology project exploring furniture, interactive materials and augmented reality at real scale.",
+  "concept": "Explore the chair in 3D, compare finishes, and experience marker-based or markerless placement.",
+  "category": "Lounge chair",
+  "material": {
+    "name": "Warm linen",
+    "color": "#c8bca4",
+    "roughness": 0.85,
+    "metalness": 0
+  },
+  "materialOverrides": {},
+  "selectedNode": null,
+  "theme": {
+    "navy": "#101c2c",
+    "accent": "#00b8d9",
+    "background": "#f5f6f7",
+    "text": "#172434"
+  },
+  "transform": {
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "cube": {
+    "color": "#ff0000",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "roughness": 0.5,
+    "metalness": 0,
+    "opacity": 1
+  },
+  "grid": true,
+  "wireframe": false,
+  "marker": {
+    "seed": "PHANTOM-01",
+    "method": "binary",
+    "size": 6,
+    "printMM": 170,
+    "cells": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "modelName": "MYCHAIR",
+  "modelSource": "uploaded",
+  "calibration": {
+    "actual": 60,
+    "observed": 48,
+    "current": 1,
+    "history": []
+  },
+  "locations": [
+    {
+      "name": "Location A",
+      "clearance": "",
+      "wall": "",
+      "notes": "",
+      "door": false
+    },
+    {
+      "name": "Location B",
+      "clearance": "",
+      "wall": "",
+      "notes": "",
+      "door": false
+    }
+  ],
+  "decision": "",
+  "preferred": "A",
+  "animation": {
+    "axis": "y",
+    "angle": 90,
+    "duration": 1
+  },
+  "lang": "en",
+  "includeDeveloperAsStudent": true,
+  "delivery": "student",
+  "arModes": {
+    "furniture": "markerless",
+    "furnitureAlternative": "pattern-marker",
+    "cube": "pattern-marker"
+  },
+  "exportId": "5994a768-62f9-4e81-9486-def628dd8b50",
+  "physicalDimensions": {
+    "x": 0.665,
+    "y": 0.651,
+    "z": 0.658
+  },
+  "supervisorName": "Prof. Dr. Ibrahim Waly",
+  "teamName": "SEVEN MINDS. ONE VISION.",
+  "componentLabels": {
+    "mesh-0": "Seat, backrest & armrests",
+    "mesh-1": "Underside & front seam",
+    "mesh-2": "Wooden seat base",
+    "mesh-3": "Rear right leg",
+    "mesh-4": "Front right leg",
+    "mesh-5": "Rear left leg",
+    "mesh-6": "Front left leg"
+  },
+  "componentNotes": {
+    "mesh-0": "The seat upholstery, curved backrest and armrests share one component and change together.",
+    "mesh-1": "The underside closing panel and a thin seam at the seat front. Isolate this part to inspect it from below.",
+    "mesh-2": "The thin wooden support directly below the upholstery.",
+    "mesh-3": "The rear wooden leg on the right side when seated.",
+    "mesh-4": "The front wooden leg on the right side when seated.",
+    "mesh-5": "The rear wooden leg on the left side when seated.",
+    "mesh-6": "The front wooden leg on the left side when seated."
+  },
+  "componentViews": {
+    "mesh-1": "bottom"
+  }
+}

@@ -1,0 +1,18 @@
+import{readFileSync,writeFileSync}from'node:fs';let p='dist/app.js',s=readFileSync(p,'utf8');s="import{collectWebsiteFiles,exportFurniture}from './exporter.js';\n"+s;
+let a=s.indexOf('async function exportGLB(){'),b=s.indexOf('\nasync function startAR()',a);s=s.slice(0,a)+"async function exportGLB(){return exportFurniture(state,modelBlob)}"+s.slice(b);
+a=s.indexOf('const vendorFiles='),b=s.indexOf('\nasync function saveEditable()',a);if(a<0||b<0)throw Error('Package boundary missing');s=s.slice(0,a)+`async function buildWebsite(mode='download'){const button=$('[data-action="build"]');if(button&&mode==='download'){button.disabled=true;button.textContent='Packaging your website…'}try{const files=await collectWebsiteFiles(state,modelBlob,{readAsset:async name=>{const r=await fetch(name);if(!r.ok)throw Error('Missing export file: '+name);return new Uint8Array(await r.arrayBuffer())},markerPdf:markerPDF,reportPdf:reportPDF});if(mode==='preview')return files;const zip=zipSync(files,{level:6});download(zip,'group-'+safeName(state.group)+'-final-'+safeName(state.year)+'-website.zip','application/zip');toast('Website ready · '+Object.keys(files).length+' files · '+(zip.length/1048576).toFixed(2)+' MB');if(button)button.textContent='Download again';}catch(e){if(mode==='preview')throw e;toast('Export failed: '+e.message);if(button)button.textContent='Try export again'}finally{if(button)button.disabled=false}}`+s.slice(b);
+// Migrate old half-scale only when it was the legacy built-in default.
+s=s.replace("savedRevision=saved.layoutRevision||0;state={...defaults(),...saved}","savedRevision=saved.layoutRevision||0;state={...defaults(),...saved};if(!saved.modelScaleRevision&&saved.modelSource==='built-in'&&saved.transform?.scale===.5)state.transform.scale=1;");
+s=s.replace("if(p>=2){body=","if(p>=2&&p<5){body=");
+s=s.replace("if(state.part===1){drawMarker()}","if(state.part===1){drawMarker()}");
+s=s.replace("else if(state.part===1){state.marker=defaults().marker;state.marker.cells=generateCells(state.marker.seed,state.marker.size)}else{state.material=defaults().material;state.transform=defaults().transform}","else if(state.part===1){state.marker=defaults().marker;state.marker.cells=generateCells(state.marker.seed,state.marker.size)}else if(state.part===5){state.theme=defaults().theme}else{state.material=defaults().material;state.materialOverrides={};state.transform=defaults().transform}");
+s=s.replace('window.PHANTOM_PROJECT?\'\':btn(arabic?', 'window.PHANTOM_PROJECT?\'\':btn(arabic?');
+s=s.replace("if(!path)return;let value=", "if(!path)return;if(!['INPUT','TEXTAREA'].includes(el.tagName))return;let value=");
+// Animation cannot continue mutating a new studio after navigation.
+s=s.replace("const from=viewer.root.rotation.y", "const targetViewer=viewer;const from=viewer.root.rotation.y").replace("const tick=now=>{if(!viewer)return;", "const tick=now=>{if(!viewer||viewer!==targetViewer||viewer.disposed)return;");
+// Keep palette/content sample live while typing, without replacing focused fields.
+s=s.replace("if(path.startsWith('theme.'))applyTheme();", "if(path.startsWith('theme.'))applyTheme();if(state.part===5&&['title','description'].includes(path)){const el=$('.palette-demo-body '+(path==='title'?'h3':'p'));if(el)el.textContent=value;}");
+// Imported projects without binary data must not accidentally reuse a previous project's model.
+s=s.replace("state={...defaults(),...data.state};if(data.model)", "state={...defaults(),...data.state};modelBlob=null;if(data.model)");
+// Correct global credit in the project information dialog and footer remains exact.
+writeFileSync(p,s);

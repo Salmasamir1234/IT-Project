@@ -1,0 +1,8 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {furnitureSizeTransform} from './phantom-ar/dist/furniture-size.js';
+const target={x:.665,y:.651,z:.658},base={x:66.5,y:65.1,z:65.8};
+for(const mm of [100,150,170,200]){const t=furnitureSizeTransform(base,target,'real',mm);for(const a of ['x','y','z'])assert.ok(Math.abs(base[a]*t.scale*t['s'+a]-target[a])<1e-12);const m=furnitureSizeTransform(base,target,'marker',mm);assert.ok(Math.abs(base.x*m.scale*m.sx-mm/1000)<1e-12);assert.ok(Math.abs((base.y*m.scale*m.sy)/(base.x*m.scale*m.sx)-target.y/target.x)<1e-12)}
+assert.throws(()=>furnitureSizeTransform({x:0,y:1,z:1},target));assert.throws(()=>furnitureSizeTransform(base,target,'real',0));
+console.log('Physical dimensions and marker fit passed for four marker sizes; invalid measurements rejected.');
+for(const folder of ['phantom-ar/output/mychair-group/site','phantom-ar/output/final-student-site']){const path=folder+'/project.json';const project=JSON.parse(fs.readFileSync(path,'utf8'));project.physicalDimensions=target;fs.writeFileSync(path,JSON.stringify(project,null,2));let data=fs.readFileSync(folder+'/project-data.js','utf8');data=data.replace('window.PHANTOM_PROJECT=', 'window.PHANTOM_PROJECT=');const start=data.indexOf('window.PHANTOM_PROJECT=')+'window.PHANTOM_PROJECT='.length;const end=data.indexOf(';window.PHANTOM_MODEL',start);if(end<0)throw Error('Project data boundary missing');const embedded=JSON.parse(data.slice(start,end));embedded.physicalDimensions=target;data=data.slice(0,start)+JSON.stringify(embedded).replace(/</g,'\\u003c')+data.slice(end);fs.writeFileSync(folder+'/project-data.js',data);for(const f of ['student-runtime.js','ar-runtime.js'])fs.copyFileSync('phantom-ar/dist/'+f,folder+'/'+f)}

@@ -1,0 +1,1 @@
+import fs from 'node:fs';const p='dist/public-project.js';let s=fs.readFileSync(p,'utf8').replace("&&!developerName.test(state.students[i].trim())","&&(state.includeDeveloperAsStudent===true||!developerName.test(state.students[i].trim()))");fs.writeFileSync(p,s);

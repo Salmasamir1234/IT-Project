@@ -1,0 +1,1 @@
+import fs from 'node:fs';let p='dist/education.js',s=fs.readFileSync(p,'utf8').replace('Names, student IDs and photographs are optional.','Enter student names and student codes.');fs.writeFileSync(p,s);for(const name of['studio-app.js','studio-ui.js','chair-size.js','education.js'])fs.copyFileSync('dist/'+name,'publish/builder/dist/'+name);

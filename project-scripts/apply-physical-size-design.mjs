@@ -1,0 +1,1 @@
+import fs from 'node:fs';let s=fs.readFileSync('phantom-ar/dist/room.css','utf8').split('/* Physical dimensions:')[0];fs.writeFileSync('phantom-ar/dist/room.css',s+'\n'+fs.readFileSync('phantom-ar/dist/physical-size-design.css','utf8'));

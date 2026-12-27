@@ -1,0 +1,2 @@
+import fs from 'node:fs';let p='tests/identity.test.mjs',s=fs.readFileSync(p,'utf8').replace("assert.ok(!html.includes('<img'));","assert.ok(!html.includes('<img src=x')); ");fs.writeFileSync(p,s);
+p='tests/make-acceptance-site.mjs';s=fs.readFileSync(p,'utf8').replace("state.marker.cells=", "state.studentDetails=[{code:'DEMO-27001'},{code:'DEMO-27002'},{code:'DEMO-27003'}];state.marker.cells=");fs.writeFileSync(p,s);

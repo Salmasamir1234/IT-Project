@@ -1,0 +1,1 @@
+MYCHAIR uses the user supplied my chair.glb, with embedded textures. This model is specific to the group website and does not change the Site Builder default model. Real room calibration remains necessary.

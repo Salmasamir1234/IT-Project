@@ -1,0 +1,3 @@
+import fs from 'node:fs';
+let p='dist/student-view.js',s=fs.readFileSync(p,'utf8');s=s.replace("{id:2,label:'Furniture',short:'Furniture',icon:'◈'},{id:0,label:'Cube experiment',short:'Cube',icon:'◇'}","{id:0,label:'Cube experiment',short:'Cube',icon:'◇'},{id:2,label:'Furniture',short:'Furniture',icon:'◈'}");fs.writeFileSync(p,s);
+for(const p of ['dist/student-flow.js','tests/journey.test.mjs']){let s=fs.readFileSync(p,'utf8').replace('[1,2,0,3,4]','[1,0,2,3,4]');if(p.startsWith('tests'))s=s.replace("assert.equal(studentSections[0].id,1);","assert.equal(studentSections[0].id,1);assert.equal(studentSections[1].label,'Cube experiment');assert.deepEqual(studentSections.map(s=>s.id),studentJourney);");fs.writeFileSync(p,s)}

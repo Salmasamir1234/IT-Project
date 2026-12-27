@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "layoutRevision": 4,
+  "modelScaleRevision": 1,
+  "part": 1,
+  "title": "MYCHAIR · Group Design Studio",
+  "group": "01",
+  "year": "2027",
+  "students": [
+    "Ayman Hany",
+    "Salma Samir",
+    "Roaa Mohamed",
+    "Nour Hany",
+    "Dalia Ahmed",
+    "Tasneem Ayman",
+    "Sara Khaled"
+  ],
+  "studentDetails": [
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    },
+    {
+      "code": "",
+      "photo": ""
+    }
+  ],
+  "description": "A collaborative furniture design project exploring form, materials and augmented reality.",
+  "concept": "Explore the chair in 3D, compare finishes, and experience marker-based or markerless placement.",
+  "category": "Lounge chair",
+  "material": {
+    "name": "Warm linen",
+    "color": "#c8bca4",
+    "roughness": 0.85,
+    "metalness": 0
+  },
+  "materialOverrides": {},
+  "selectedNode": null,
+  "theme": {
+    "navy": "#101c2c",
+    "accent": "#00b8d9",
+    "background": "#f5f6f7",
+    "text": "#172434"
+  },
+  "transform": {
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "cube": {
+    "color": "#ff0000",
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "scale": 1,
+    "rx": 0,
+    "ry": 0,
+    "rz": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "roughness": 0.5,
+    "metalness": 0,
+    "opacity": 1
+  },
+  "grid": true,
+  "wireframe": false,
+  "marker": {
+    "seed": "PHANTOM-01",
+    "method": "binary",
+    "size": 6,
+    "printMM": 170,
+    "cells": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "modelName": "MYCHAIR",
+  "modelSource": "uploaded",
+  "calibration": {
+    "actual": 60,
+    "observed": 48,
+    "current": 1,
+    "history": []
+  },
+  "locations": [
+    {
+      "name": "Location A",
+      "clearance": "",
+      "wall": "",
+      "notes": "",
+      "door": false
+    },
+    {
+      "name": "Location B",
+      "clearance": "",
+      "wall": "",
+      "notes": "",
+      "door": false
+    }
+  ],
+  "decision": "",
+  "preferred": "A",
+  "animation": {
+    "axis": "y",
+    "angle": 90,
+    "duration": 1
+  },
+  "lang": "en",
+  "includeDeveloperAsStudent": true,
+  "delivery": "student",
+  "arModes": {
+    "furniture": "markerless",
+    "furnitureAlternative": "pattern-marker",
+    "cube": "pattern-marker"
+  },
+  "exportId": "5994a768-62f9-4e81-9486-def628dd8b50"
+}

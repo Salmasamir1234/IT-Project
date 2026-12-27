@@ -1,0 +1,3 @@
+import fs from 'node:fs';let p='dist/exporter.js',s=fs.readFileSync(p,'utf8');s="import{validateProjectConfig}from './project-validation.js';\n"+s;s=s.replace('files={};for(const name','files={};validateProjectConfig(snapshot);for(const name');fs.writeFileSync(p,s);
+p='dist/education.js';s=fs.readFileSync(p,'utf8').replace("return rows}","for(const name of ['index.html','design.css','project.json','project-data.js'])if(files[name])rows.push({text:'No temporary asset URLs: '+name,ok:! /blob:(https?:|null)/.test(decoder.decode(files[name]))});return rows}");fs.writeFileSync(p,s);
+p='tests/education.test.mjs';s=fs.readFileSync(p,'utf8').replace('#abc123','#eef3fb');fs.writeFileSync(p,s);

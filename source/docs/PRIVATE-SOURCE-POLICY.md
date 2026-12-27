@@ -1,0 +1,1 @@
+The owner does not authorize publishing builder source archives. Keep source ZIPs outside every static web root. The public export UI offers only the current user project website and its related files. Do not restore studio-source or example ZIP download links. Browser-delivered JavaScript remains inspectable.

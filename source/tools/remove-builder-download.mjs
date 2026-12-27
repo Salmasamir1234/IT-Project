@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+for(const root of['dist','publish/builder/dist','output/source-release/dist']){const file=root+'/studio-ui.js';if(fs.existsSync(file)){let s=fs.readFileSync(file,'utf8');s=s.replace(/<a class="download-link" href="downloads\/(phantom-studio-source|example-website)\.zip" download>[^<]*<\/a>/g,'');fs.writeFileSync(file,s);}for(const name of['phantom-studio-source.zip','example-website.zip','release-notes.md']){const file=root+'/downloads/'+name;if(fs.existsSync(file))fs.unlinkSync(file);}}
+// Source archives are owner-only local deliverables; never copy them into the web root.
+for(const name of['tools/package-workspace-update.mjs','tools/package-future-update.mjs']){let s=fs.readFileSync(name,'utf8').replace(",'publish/builder/dist/downloads/phantom-studio-source.zip'",'');fs.writeFileSync(name,s);}
+fs.writeFileSync('tools/source-download-links.mjs',"// Retired: builder source distribution is disabled by the owner.\n");
+fs.writeFileSync('docs/PRIVATE-SOURCE-POLICY.md','The owner does not authorize publishing builder source archives. Keep source ZIPs outside every static web root. The public export UI offers only the current user project website and its related files. Do not restore studio-source or example ZIP download links. Browser-delivered JavaScript remains inspectable.\n');

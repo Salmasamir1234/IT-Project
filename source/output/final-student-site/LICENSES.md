@@ -1,0 +1,1 @@
+Three.js r170 MIT; A-Frame 1.6 MIT; AR.js 3.4.7 MIT / ARToolKit LGPL; model-viewer 4.0 Apache-2.0; fflate MIT; jsPDF MIT. Preserve bundled license notices. Procedural chair: CC0.

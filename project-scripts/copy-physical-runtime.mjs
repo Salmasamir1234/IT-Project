@@ -1,0 +1,1 @@
+import fs from 'node:fs';for(const folder of ['phantom-ar/output/mychair-group/site','phantom-ar/output/final-student-site'])for(const file of ['student-runtime.js','ar-runtime.js'])fs.copyFileSync('phantom-ar/dist/'+file,folder+'/'+file);

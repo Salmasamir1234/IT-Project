@@ -1,0 +1,1 @@
+import fs from 'node:fs';let p='dist/import-assets.js',s=fs.readFileSync(p,'utf8').replace("if(!attrs.has(attr.name)||/javascript:","if(attr.name==='xmlns'&&attr.value==='http://www.w3.org/2000/svg')continue;if(!attrs.has(attr.name)||/javascript:");fs.writeFileSync(p,s);

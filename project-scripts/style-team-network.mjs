@@ -1,0 +1,1 @@
+import fs from 'node:fs';const dir='phantom-ar/dist/';let s=fs.readFileSync(dir+'room.css','utf8').split('/* Seven connected minds:')[0];fs.writeFileSync(dir+'room.css',s+'\n'+fs.readFileSync(dir+'team-network.css','utf8'));for(const folder of ['phantom-ar/output/mychair-group/site','phantom-ar/output/final-student-site'])fs.copyFileSync(dir+'room.css',folder+'/room.css');

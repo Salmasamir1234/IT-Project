@@ -1,0 +1,1 @@
+import fs from 'node:fs';for(const p of ['dist/studio-ui.js','dist/studio-app.js','dist/education.js','dist/pdf.js','dist/core.js']){const s=fs.readFileSync(p,'utf8');console.log('\nFILE '+p);console.log([...new Set(s.match(/[\u0600-\u06ff][\u0600-\u06ff\s،؛؟:—/()0-9×%….-]*/g)||[])].join('\n'))}

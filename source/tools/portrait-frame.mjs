@@ -1,0 +1,1 @@
+import fs from 'node:fs';const p='dist/people.js';let s=fs.readFileSync(p,'utf8').replace('<img class="supervisor-photo" src="assets/prof-ibrahim-waly.jpg" alt="Prof. Dr. Ibrahim Waly">','<span class="supervisor-photo"><img src="assets/prof-ibrahim-waly.jpg" alt="Prof. Dr. Ibrahim Waly"></span>');fs.writeFileSync(p,s);
