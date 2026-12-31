@@ -6,7 +6,7 @@
 
   // dist/ar-driver.js
   (() => {
-    let settings, scene, entity, marker, patternUrl, rotationFrame = 0, stopped = false, tracking = false, motionFrame = 0, motionTime = 0, lastMotionTime = 0;
+    let settings, scene, entity, marker, metricRoot, patternUrl, rotationFrame = 0, stopped = false, tracking = false, motionFrame = 0, motionTime = 0, lastMotionTime = 0;
     const status = (message) => {
       document.getElementById("status").textContent = message;
       parent.postMessage({ type: "ar-status", status: message }, location.origin);
@@ -23,6 +23,8 @@
       scene?.remove();
       scene = null;
       entity = null;
+      metricRoot = null;
+      marker = null;
       if (patternUrl) {
         URL.revokeObjectURL(patternUrl);
         patternUrl = null;
@@ -31,7 +33,8 @@
     }
     function update() {
       if (!entity || !settings) return;
-      if (marker) marker.setAttribute("size", String(settings.markerWidthMeters || 0.17));
+      const width = Number(settings.markerWidthMeters), units = 1 / (Number.isFinite(width) && width > 0 ? width : 0.17);
+      metricRoot?.setAttribute("scale", `${units} ${units} ${units}`);
       if (settings.part < 2) {
         const c = settings.cube;
         for (const key of ["width", "height", "depth"]) entity.setAttribute(key, c[key]);
@@ -139,8 +142,10 @@
         marker.setAttribute("type", "pattern");
         marker.setAttribute("url", settings.marker === "kanji" ? "vendor/kanji.patt" : "vendor/hiro.patt");
       }
-      marker.setAttribute("size", String(settings.markerWidthMeters || 0.17));
+      marker.setAttribute("size", "1");
       for (const [key, value] of Object.entries({ smooth: "true", smoothCount: "10", smoothTolerance: "0.01", smoothThreshold: "5" })) marker.setAttribute(key, value);
+      metricRoot = document.createElement("a-entity");
+      metricRoot.setAttribute("id", "ar-meter-space");
       entity = document.createElement(settings.part < 2 ? "a-box" : "a-entity");
       entity.setAttribute("id", "ar-object");
       if (settings.part >= 2) {
@@ -149,7 +154,8 @@
         entity.addEventListener("model-error", () => status("The furniture could not load. Return to 3D and retry."));
       }
       update();
-      marker.append(entity);
+      metricRoot.append(entity);
+      marker.append(metricRoot);
       marker.addEventListener("markerFound", () => {
         tracking = true;
         lastMotionTime = performance.now();
