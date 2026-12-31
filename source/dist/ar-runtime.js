@@ -171,6 +171,15 @@
       const light = document.createElement("a-entity");
       light.setAttribute("light", "type: ambient; intensity: 1.4");
       scene.append(light);
+      if (settings.part >= 2) {
+        light.setAttribute("light", "type: ambient; intensity: 0.85; color: #f0f5ff");
+        for (const [position, intensity, color] of [["-3 5 3", 1.65, "#fff2df"], ["3 3 -4", 0.78, "#edf4ff"]]) {
+          const key = document.createElement("a-entity");
+          key.setAttribute("position", position);
+          key.setAttribute("light", "type: directional; intensity: " + intensity + "; color: " + color);
+          marker.append(key);
+        }
+      }
       const camera = document.createElement("a-entity");
       camera.setAttribute("camera", "");
       scene.append(camera);
